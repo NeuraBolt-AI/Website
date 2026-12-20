@@ -40,7 +40,7 @@
 
     var css =
         '#nb-consent{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;' +
-        'width:calc(100% - 32px);max-width:1040px;display:flex;align-items:center;gap:20px;background:#0e1b33;color:#fff;' +
+        'width:calc(100% - 32px);max-width:900px;display:flex;align-items:center;gap:20px;background:#0e1b33;color:#fff;' +
         'border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:14px 16px 14px 22px;' +
         'box-shadow:0 12px 40px rgba(0,0,0,0.45);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;' +
         'font-size:14px;line-height:1.5;}' +
