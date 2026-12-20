@@ -40,17 +40,18 @@
 
     var css =
         '#nb-consent{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;' +
-        'width:calc(100% - 32px);max-width:560px;background:#0e1b33;color:#fff;' +
-        'border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px 20px;' +
+        'width:calc(100% - 32px);max-width:1040px;display:flex;align-items:center;gap:20px;background:#0e1b33;color:#fff;' +
+        'border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:14px 16px 14px 22px;' +
         'box-shadow:0 12px 40px rgba(0,0,0,0.45);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;' +
         'font-size:14px;line-height:1.5;}' +
-        '#nb-consent p{margin:0 0 14px;color:rgba(255,255,255,0.78);}' +
+        '#nb-consent p{margin:0;flex:1;color:rgba(255,255,255,0.78);}' +
         '#nb-consent a{color:#4a90ff;}' +
-        '#nb-consent .nb-row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}' +
+        '#nb-consent .nb-row{display:flex;gap:10px;flex-shrink:0;}' +
         '#nb-consent button{font:inherit;font-weight:600;border-radius:999px;padding:9px 20px;cursor:pointer;border:1px solid rgba(255,255,255,0.18);}' +
         '#nb-consent .nb-reject{background:transparent;color:#fff;}' +
         '#nb-consent .nb-accept{background:linear-gradient(120deg,#4a90ff,#bd61ff);color:#fff;border-color:transparent;}' +
-        '#nb-consent button:focus-visible{outline:2px solid #4a90ff;outline-offset:2px;}';
+        '#nb-consent button:focus-visible{outline:2px solid #4a90ff;outline-offset:2px;}' +
+        '@media(max-width:720px){#nb-consent{flex-direction:column;align-items:stretch;gap:12px;padding:16px 18px;}#nb-consent .nb-row{justify-content:flex-end;}}';
 
     function showBanner() {
         if (document.getElementById('nb-consent')) return;
@@ -65,7 +66,7 @@
         box.setAttribute('role', 'dialog');
         box.setAttribute('aria-label', 'Cookie choice');
         box.innerHTML =
-            '<p>We would like to use a Meta (Facebook) cookie to measure our ads and show them to people who might find NeuraBolt useful. ' +
+            '<p>We would like to use ads tracking cookies to measure our ads and show them to people who might find NeuraBolt useful. ' +
             'It only runs on this website, never in our extensions. See our <a href="/privacy#overview">privacy policy</a>.</p>' +
             '<div class="nb-row"><button type="button" class="nb-reject">Reject</button>' +
             '<button type="button" class="nb-accept">Accept</button></div>';
