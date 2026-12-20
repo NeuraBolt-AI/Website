@@ -45,6 +45,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans
 .footer-links a:hover{color:var(--blue);}
 @media(max-width:560px){.nav,.container,.footer{padding-left:1.2rem;padding-right:1.2rem;}.footer{flex-direction:column;align-items:flex-start;}.footer-links a{margin-left:0;margin-right:1.1rem;}}
 </style>
+<!-- Meta Pixel Code (loads only after cookie consent, see consent.js) -->
+<script src="/consent.js"></script>
 </head>
 <body>
 
@@ -95,7 +97,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans
 
     <footer class="footer">
         <span>&copy; <span id="yr">2026</span> NeuraBolt. All rights reserved.</span>
-        <span class="footer-links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></span>
+        <span class="footer-links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="#" onclick="nbCookieSettings(event)">Cookie settings</a></span>
     </footer>
 
     <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>

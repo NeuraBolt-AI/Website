@@ -45,6 +45,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans
 .footer-links a:hover{color:var(--blue);}
 @media(max-width:560px){.nav,.container,.footer{padding-left:1.2rem;padding-right:1.2rem;}.footer{flex-direction:column;align-items:flex-start;}.footer-links a{margin-left:0;margin-right:1.1rem;}}
 </style>
+<!-- Meta Pixel Code (loads only after cookie consent, see consent.js) -->
+<script src="/consent.js"></script>
 </head>
 <body>
 
@@ -73,7 +75,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans
 
         <div id="overview" class="policy-content active"><div class="policy-card">
             <h1>NeuraBolt Privacy Overview</h1>
-            <p><em>Last updated: 13 November 2026</em></p>
+            <p><em>Last updated: 20 December 2026</em></p>
             <p>NeuraBolt makes small, privacy-first Chrome extensions. Our tools do their work on your device, and we collect as little as we can. This overview covers what applies to every NeuraBolt extension and this website. Each tool's tab above explains exactly what that extension stores and sends.</p>
             <h2>Who we are</h2>
             <p>NeuraBolt is an independent business based in the United Kingdom and is the data controller for the information described in this policy. Contact us at <a href="mailto:info@neurabolt.ai">info@neurabolt.ai</a>.</p>
@@ -99,13 +101,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans
                 <li><strong>Resend</strong>: sends the email containing your Pro code.</li>
                 <li><strong>Replicate</strong>: performs NeuraSave's optional AI Upscale on the single image you choose.</li>
             </ul>
-            <p>Some of these providers process data outside the UK, under the safeguards required by UK data protection law. We do not sell your data, share it for advertising, or use analytics or tracking on our extensions.</p>
+            <p>Some of these providers process data outside the UK, under the safeguards required by UK data protection law. We do not sell your data. Our extensions never use analytics, advertising or tracking.</p>
             <h2>How long we keep it</h2>
             <p>Pro records are kept while your subscription is active and for up to 6 years afterwards for tax records. Feedback is kept for up to 2 years. Data stored inside an extension stays on your device until you remove the extension.</p>
             <h2>Your rights</h2>
             <p>You can ask us to access, correct or delete your data, or object to how we use it, by emailing <a href="mailto:info@neurabolt.ai">info@neurabolt.ai</a>. If you are unhappy with our response you can complain to the UK Information Commissioner's Office (ico.org.uk).</p>
             <h2>This website</h2>
-            <p>neurabolt.ai does not use cookies, analytics or trackers. Our host keeps standard server logs (such as IP address and pages requested) for security.</p>
+            <p>Our host keeps standard server logs (such as IP address and pages requested) for security.</p>
+            <p>With your permission, neurabolt.ai uses the Meta Pixel, a cookie and script from Meta Platforms Ireland Ltd, to measure how our Facebook and Instagram ads perform and to show our ads to people who have visited this site. It records the pages you visit here and technical details of your browser and device, and Meta may link this to your Meta account. It only loads after you click Accept on the cookie banner, and it is never used inside our extensions. You can change your choice at any time with the Cookie settings link at the bottom of every page. Meta processes this data under its own privacy policy (facebook.com/privacy/policy).</p>
         </div></div>
 
         <div id="neurasonic" class="policy-content"><div class="policy-card">
@@ -438,7 +441,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans
 
 <footer class="footer">
         <span>&copy; <span id="yr">2026</span> NeuraBolt. All rights reserved.</span>
-        <span class="footer-links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></span>
+        <span class="footer-links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="#" onclick="nbCookieSettings(event)">Cookie settings</a></span>
     </footer>
 
     <script>
