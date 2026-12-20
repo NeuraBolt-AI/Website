@@ -87,6 +87,41 @@
         });
     }
 
+    /* Stripe checkout: Stripe's page cannot run the pixel, so for visitors who
+       accepted cookies we pass Meta's browser ids (_fbp, and _fbc when they came
+       from an ad) to Stripe as client_reference_id. Our Stripe webhook then reports
+       the purchase to Meta (Conversions API). Without consent nothing is added. */
+    function cookie(name) {
+        var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return m ? decodeURIComponent(m[1]) : null;
+    }
+    function metaRef() {
+        var fbp = (cookie('_fbp') || '').split('.');
+        if (fbp.length !== 4 || !/^\d+$/.test(fbp[2]) || !/^\d+$/.test(fbp[3])) return null;
+        var ref = 'nbw_' + fbp[2] + '_' + fbp[3];
+        var fbc = cookie('_fbc');
+        if (fbc) {
+            var p = fbc.split('.');
+            var clid = p.slice(3).join('.');
+            var extra = '_' + p[2] + '_' + clid;
+            if (p.length >= 4 && /^\d+$/.test(p[2]) && /^[A-Za-z0-9_-]+$/.test(clid) &&
+                ref.length + extra.length <= 200) ref += extra;
+        }
+        return ref;
+    }
+    document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href^="https://buy.stripe.com/"]');
+        if (!a) return;
+        var url = new URL(a.href);
+        url.searchParams.delete('client_reference_id');
+        if (getChoice() === 'granted') {
+            var ref = metaRef();
+            if (ref) url.searchParams.set('client_reference_id', ref);
+            if (window.fbq) fbq('track', 'InitiateCheckout', { value: 0.99, currency: 'GBP' });
+        }
+        a.href = url.toString();
+    }, true);
+
     /* Footer "Cookie settings" links call this to change the choice. */
     window.nbCookieSettings = function (ev) {
         if (ev && ev.preventDefault) ev.preventDefault();
